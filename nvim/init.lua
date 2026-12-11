@@ -13,8 +13,8 @@ vim.opt.signcolumn = "yes"
 vim.opt.textwidth = 80
 vim.opt.colorcolumn = "+1"
 vim.opt.wrap = false
-vim.opt.scrolloff = 8
-vim.opt.sidescrolloff = 8
+vim.opt.scrolloff = 1
+vim.opt.sidescrolloff = 1
 vim.opt.splitright = true
 vim.opt.splitbelow = true
 vim.opt.showmode = true
@@ -48,6 +48,7 @@ vim.pack.add({
     "https://github.com/nvim-tree/nvim-web-devicons",
     "https://github.com/windwp/nvim-autopairs",
     "https://github.com/lewis6991/gitsigns.nvim",
+    "https://github.com/tpope/vim-rsi",
 })
 
 -- theme
@@ -65,6 +66,7 @@ vim.api.nvim_create_autocmd("FileType", {
 require("mason").setup()
 
 -- lsp
+
 vim.lsp.config("lua_ls", {
     settings = {
         Lua = {

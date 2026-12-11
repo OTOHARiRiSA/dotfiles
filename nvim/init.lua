@@ -43,6 +43,11 @@ vim.pack.add({
     },
     "https://github.com/neovim/nvim-lspconfig",
     "https://github.com/nvim-treesitter/nvim-treesitter",
+    "https://github.com/mason-org/mason.nvim",
+    "https://github.com/nvim-lualine/lualine.nvim",
+    "https://github.com/nvim-tree/nvim-web-devicons",
+    "https://github.com/windwp/nvim-autopairs",
+    "https://github.com/lewis6991/gitsigns.nvim",
 })
 
 -- theme
@@ -56,5 +61,76 @@ vim.api.nvim_create_autocmd("FileType", {
     end,
 })
 
+-- mason
+require("mason").setup()
+
 -- lsp
-vim.lsp.enable("clangd")
+vim.lsp.config("lua_ls", {
+    settings = {
+        Lua = {
+            runtime = {
+                version = "LuaJIT",
+            },
+            diagnostics = {
+                globals = { "vim" },
+            },
+            workspace = {
+                library = { vim.env.VIMRUNTIME },
+            },
+        },
+    },
+})
+
+vim.lsp.enable({
+    "clangd",
+    "rust_analyzer",
+    "pyright",
+    "lua_ls",
+})
+
+-- completion
+vim.opt.completeopt = {
+    "menu",
+    "menuone",
+    "noselect",
+    "popup",
+}
+
+vim.api.nvim_create_autocmd("LspAttach", {
+    callback = function(ev)
+        local client = vim.lsp.get_client_by_id(ev.data.client_id)
+
+        if client and client:supports_method("textDocument/completion") then
+            vim.lsp.completion.enable(true, client.id, ev.buf, {
+                autotrigger = true,
+            })
+        end
+    end,
+})
+
+-- diagonostic
+vim.diagnostic.config({
+    virtual_text = true,
+    signs = true,
+    underline = true,
+    severity_sort = true,
+})
+
+-- lualine
+require("lualine").setup({
+    options = {
+        theme = "auto",
+        icons_enabled = true,
+        globalstatus = true,
+    },
+})
+
+vim.opt.showmode = false
+
+-- autopairs
+require("nvim-autopairs").setup({
+    check_ts = true,
+})
+
+-- gitsigns
+require("gitsigns").setup()

@@ -32,3 +32,29 @@ vim.opt.incsearch = true
 vim.opt.clipboard = "unnamedplus"
 vim.opt.undofile = true
 vim.opt.mouse = "a"
+
+-- plugins
+
+-- manager
+vim.pack.add({
+    {
+        src = "https://github.com/catppuccin/nvim",
+        name = "catppuccin",
+    },
+    "https://github.com/neovim/nvim-lspconfig",
+    "https://github.com/nvim-treesitter/nvim-treesitter",
+})
+
+-- theme
+vim.cmd.colorscheme("catppuccin")
+
+-- tree-sitter
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = { "c", "cpp", "python", "rust", "lua" },
+    callback = function()
+        vim.treesitter.start()
+    end,
+})
+
+-- lsp
+vim.lsp.enable("clangd")

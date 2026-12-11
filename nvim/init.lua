@@ -33,6 +33,21 @@ vim.opt.clipboard = "unnamedplus"
 vim.opt.undofile = true
 vim.opt.mouse = "a"
 
+-- Makefile
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "make",
+    callback = function()
+        vim.opt_local.expandtab = false
+        vim.opt_local.tabstop = 4
+        vim.opt_local.shiftwidth = 4
+    end,
+})
+
+-- cmd completion
+vim.opt.wildmenu = true
+vim.opt.wildmode = "longest:full,full"
+vim.opt.wildoptions = "pum"
+
 -- plugins
 
 -- manager
@@ -49,6 +64,7 @@ vim.pack.add({
     "https://github.com/windwp/nvim-autopairs",
     "https://github.com/lewis6991/gitsigns.nvim",
     "https://github.com/tpope/vim-rsi",
+    "https://github.com/nvim-mini/mini.starter",
 })
 
 -- theme
@@ -136,3 +152,62 @@ require("nvim-autopairs").setup({
 
 -- gitsigns
 require("gitsigns").setup()
+
+-- dashboard
+-- mini.starter
+local starter = require("mini.starter")
+
+starter.setup({
+    header = [[
+ _   _                 _
+| \ | | ___  _____   _(_)_ __ ___
+|  \| |/ _ \/ _ \ \ / / | '_ ` _ \
+| |\  |  __/ (_) \ V /| | | | | | |
+|_| \_|\___|\___/ \_/ |_|_| |_| |_|
+    ]],
+
+    items = {
+        starter.sections.builtin_actions(),
+        starter.sections.recent_files(5, false),
+
+        {
+            name = "Configuration",
+            action = "edit $MYVIMRC",
+            section = "Neovim",
+        },
+        {
+            name = "Packages",
+            action = "lua vim.pack.update()",
+            section = "Neovim",
+        },
+        {
+            name = "Mason",
+            action = "Mason",
+            section = "Neovim",
+        },
+        {
+            name = "Update parsers",
+            action = "TSUpdate",
+            section = "Neovim",
+        },
+        {
+            name = "Check health",
+            action = "checkhealth",
+            section = "Neovim",
+        },
+        {
+            name = "Terminal",
+            action = "terminal",
+            section = "Tools",
+        },
+        {
+            name = "Explorer",
+            action = "Explore",
+            section = "Tools",
+        },
+    },
+    content_hooks = {
+        starter.gen_hook.adding_bullet(),
+        starter.gen_hook.aligning("center", "center"),
+    },
+})
